@@ -17,6 +17,14 @@ struct AppFeatureTests {
         }
     }
 
+    @Test func nutritionHasItsOwnTab() async {
+        let store = TestStore(initialState: AppFeature.State()) { AppFeature() }
+
+        await store.send(.tabSelected(.nutrition)) {
+            $0.selectedTab = .nutrition
+        }
+    }
+
     @Test func startWorkoutOpensTheStartSheetWithoutChangingTab() async {
         let store = TestStore(initialState: AppFeature.State()) { AppFeature() }
 

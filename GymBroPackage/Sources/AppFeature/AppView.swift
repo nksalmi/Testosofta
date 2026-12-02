@@ -10,6 +10,7 @@ import L10n
 import MeasuresFeature
 import MomentsFeature
 import NotesFeature
+import NutritionFeature
 import OnboardingFeature
 import PlacesFeature
 import ProfileFeature
@@ -44,6 +45,7 @@ public struct AppView: View {
             Tab(L10n.progress.titleCased, systemImage: "chart.line.uptrend.xyaxis", value: AppFeature.Tab.progress) {
                 progressTab
             }
+            Tab("Nutrition", systemImage: "fork.knife", value: AppFeature.Tab.nutrition) { nutritionTab }
             Tab(L10n.exercises.titleCased, systemImage: "dumbbell", value: AppFeature.Tab.exercises) { exercisesTab }
             Tab(L10n.profile, systemImage: "person.crop.circle", value: AppFeature.Tab.profile) { profileTab }
         }
@@ -64,6 +66,14 @@ public struct AppView: View {
     private var progressTab: some View {
         NavigationStack(path: $store.scope(state: \.progressPath, action: \.progressPath)) {
             ProgressOverviewView(store: store.scope(state: \.progress, action: \.progress))
+        } destination: {
+            destination($0)
+        }
+    }
+
+    private var nutritionTab: some View {
+        NavigationStack(path: $store.scope(state: \.nutritionPath, action: \.nutritionPath)) {
+            NutritionView(store: store.scope(state: \.nutrition, action: \.nutrition))
         } destination: {
             destination($0)
         }

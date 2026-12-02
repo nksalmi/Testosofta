@@ -29,6 +29,7 @@ let package = Package(
     .library(name: "MeasuresFeature", targets: ["MeasuresFeature"]),
     .library(name: "MomentsFeature", targets: ["MomentsFeature"]),
     .library(name: "NotesFeature", targets: ["NotesFeature"]),
+    .library(name: "NutritionFeature", targets: ["NutritionFeature"]),
     .library(name: "OnboardingFeature", targets: ["OnboardingFeature"]),
     .library(name: "PlacesFeature", targets: ["PlacesFeature"]),
     .library(name: "ProfileFeature", targets: ["ProfileFeature"]),
@@ -67,6 +68,7 @@ let package = Package(
         "MeasuresFeature",
         "MomentsFeature",
         "NotesFeature",
+        "NutritionFeature",
         "OnboardingFeature",
         "PlacesFeature",
         "ProfileFeature",
@@ -208,6 +210,15 @@ let package = Package(
         "L10n",
         "Routing",
         .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
+      ]
+    ),
+    .target(
+      name: "NutritionFeature",
+      dependencies: [
+        "Database",
+        "DesignSystem",
+        .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
+        .product(name: "SQLiteData", package: "sqlite-data"),
       ]
     ),
     .target(

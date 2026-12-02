@@ -443,6 +443,98 @@ extension DependencyValues {
             )
             .execute(db)
         }
+        migrator.registerMigration("Create nutrition and supplements") { db in
+            try #sql(
+                """
+                CREATE TABLE "foods" (
+                  "id" TEXT PRIMARY KEY NOT NULL ON CONFLICT REPLACE DEFAULT (uuid()),
+                  "name" TEXT NOT NULL ON CONFLICT REPLACE DEFAULT '',
+                  "servingLabel" TEXT NOT NULL ON CONFLICT REPLACE DEFAULT '1 serving',
+                  "kcal" REAL NOT NULL ON CONFLICT REPLACE DEFAULT 0,
+                  "proteinG" REAL NOT NULL ON CONFLICT REPLACE DEFAULT 0,
+                  "carbsG" REAL NOT NULL ON CONFLICT REPLACE DEFAULT 0,
+                  "fatG" REAL NOT NULL ON CONFLICT REPLACE DEFAULT 0
+                ) STRICT
+                """
+            )
+            .execute(db)
+            try #sql(
+                """
+                CREATE TABLE "mealEntries" (
+                  "id" TEXT PRIMARY KEY NOT NULL ON CONFLICT REPLACE DEFAULT (uuid()),
+                  "date" TEXT NOT NULL,
+                  "meal" TEXT NOT NULL ON CONFLICT REPLACE DEFAULT 'snack',
+                  "foodID" TEXT NOT NULL REFERENCES "foods"("id") ON DELETE CASCADE,
+                  "servings" REAL NOT NULL ON CONFLICT REPLACE DEFAULT 1
+                ) STRICT
+                """
+            )
+            .execute(db)
+            try #sql(
+                """
+                CREATE TABLE "supplements" (
+                  "id" TEXT PRIMARY KEY NOT NULL ON CONFLICT REPLACE DEFAULT (uuid()),
+                  "name" TEXT NOT NULL ON CONFLICT REPLACE DEFAULT '',
+                  "dose" TEXT NOT NULL ON CONFLICT REPLACE DEFAULT '',
+                  "timing" TEXT NOT NULL ON CONFLICT REPLACE DEFAULT 'morning',
+                  "containerServings" INTEGER NOT NULL ON CONFLICT REPLACE DEFAULT 0,
+                  "servingsLeft" INTEGER NOT NULL ON CONFLICT REPLACE DEFAULT 0,
+                  "kcal" REAL NOT NULL ON CONFLICT REPLACE DEFAULT 0,
+                  "proteinG" REAL NOT NULL ON CONFLICT REPLACE DEFAULT 0,
+                  "carbsG" REAL NOT NULL ON CONFLICT REPLACE DEFAULT 0,
+                  "fatG" REAL NOT NULL ON CONFLICT REPLACE DEFAULT 0
+                ) STRICT
+                """
+            )
+            .execute(db)
+            try #sql(
+                """
+                CREATE TABLE "supplementLogs" (
+                  "id" TEXT PRIMARY KEY NOT NULL ON CONFLICT REPLACE DEFAULT (uuid()),
+                  "supplementID" TEXT NOT NULL REFERENCES "supplements"("id") ON DELETE CASCADE,
+                  "day" TEXT NOT NULL
+                ) STRICT
+                """
+            )
+            .execute(db)
+            try #sql(
+                """
+                CREATE TABLE "nutritionTargets" (
+                  "id" TEXT PRIMARY KEY NOT NULL ON CONFLICT REPLACE DEFAULT (uuid()),
+                  "trainingKcal" REAL NOT NULL ON CONFLICT REPLACE DEFAULT 2800,
+                  "restKcal" REAL NOT NULL ON CONFLICT REPLACE DEFAULT 2500,
+                  "proteinG" REAL NOT NULL ON CONFLICT REPLACE DEFAULT 160,
+                  "carbsG" REAL NOT NULL ON CONFLICT REPLACE DEFAULT 300,
+                  "fatG" REAL NOT NULL ON CONFLICT REPLACE DEFAULT 80
+                ) STRICT
+                """
+            )
+            .execute(db)
+            try #sql(
+                """
+                CREATE INDEX "index_mealEntries_on_date" ON "mealEntries"("date")
+                """
+            )
+            .execute(db)
+            try #sql(
+                """
+                CREATE INDEX "index_mealEntries_on_foodID" ON "mealEntries"("foodID")
+                """
+            )
+            .execute(db)
+            try #sql(
+                """
+                CREATE INDEX "index_supplementLogs_on_supplementID" ON "supplementLogs"("supplementID")
+                """
+            )
+            .execute(db)
+            try #sql(
+                """
+                CREATE INDEX "index_supplementLogs_on_day" ON "supplementLogs"("day")
+                """
+            )
+            .execute(db)
+        }
         try migrator.migrate(database)
         try database.write { db in
             try Exercise.seedCatalog(db)

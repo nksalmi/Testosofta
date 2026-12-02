@@ -1,12 +1,13 @@
 import ComposableArchitecture
 import ExercisesFeature
 import HomeFeature
+import NutritionFeature
 import ProfileFeature
 import ProgressFeature
 import Routing
 import TrainFeature
 
-/// Root of the app: four tabs, each with its own navigation stack, a "Start workout" action in
+/// Root of the app: five tabs, each with its own navigation stack, a "Start workout" action in
 /// the tab bar accessory, and modal destinations on top.
 @Reducer
 public struct AppFeature {
@@ -17,6 +18,8 @@ public struct AppFeature {
         public var exercisesPath = StackState<AppPath.State>()
         public var home = Home.State()
         public var homePath = StackState<AppPath.State>()
+        public var nutrition = Nutrition.State()
+        public var nutritionPath = StackState<AppPath.State>()
         public var profile = Profile.State()
         public var profilePath = StackState<AppPath.State>()
         public var progress = ProgressOverview.State()
@@ -27,7 +30,7 @@ public struct AppFeature {
     }
 
     public enum Tab: Hashable, Sendable {
-        case home, progress, exercises, profile
+        case home, progress, nutrition, exercises, profile
     }
 
     public enum Action {
@@ -36,6 +39,8 @@ public struct AppFeature {
         case exercisesPath(StackActionOf<AppPath>)
         case home(Home.Action)
         case homePath(StackActionOf<AppPath>)
+        case nutrition(Nutrition.Action)
+        case nutritionPath(StackActionOf<AppPath>)
         case profile(Profile.Action)
         case profilePath(StackActionOf<AppPath>)
         case progress(ProgressOverview.Action)
@@ -49,6 +54,7 @@ public struct AppFeature {
     public var body: some Reducer<State, Action> {
         Scope(state: \.home, action: \.home) { Home() }
         Scope(state: \.progress, action: \.progress) { ProgressOverview() }
+        Scope(state: \.nutrition, action: \.nutrition) { Nutrition() }
         Scope(state: \.exercises, action: \.exercises) { ExerciseLibrary() }
         Scope(state: \.profile, action: \.profile) { Profile() }
         Reduce { state, action in
@@ -73,6 +79,7 @@ public struct AppFeature {
 
             case let .exercisesPath(.element(_, action)),
                 let .homePath(.element(_, action)),
+                let .nutritionPath(.element(_, action)),
                 let .profilePath(.element(_, action)),
                 let .progressPath(.element(_, action)):
                 if let route = action.route { state.navigate(to: route) }
@@ -86,13 +93,14 @@ public struct AppFeature {
                 state.selectedTab = tab
                 return .none
 
-            case .destination, .exercises, .exercisesPath, .home, .homePath, .profile, .profilePath,
-                .progress, .progressPath:
+            case .destination, .exercises, .exercisesPath, .home, .homePath, .nutrition, .nutritionPath, .profile,
+                .profilePath, .progress, .progressPath:
                 return .none
             }
         }
         .forEach(\.homePath, action: \.homePath)
         .forEach(\.progressPath, action: \.progressPath)
+        .forEach(\.nutritionPath, action: \.nutritionPath)
         .forEach(\.exercisesPath, action: \.exercisesPath)
         .forEach(\.profilePath, action: \.profilePath)
         .ifLet(\.$destination, action: \.destination)
@@ -112,6 +120,7 @@ extension AppFeature.State {
         switch selectedTab {
         case .home: homePath.append(screen)
         case .progress: progressPath.append(screen)
+        case .nutrition: nutritionPath.append(screen)
         case .exercises: exercisesPath.append(screen)
         case .profile: profilePath.append(screen)
         }
