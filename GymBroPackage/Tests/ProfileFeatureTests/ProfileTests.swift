@@ -20,8 +20,6 @@ extension ProfileFeatureSuite {
             await store.receive(\.delegate.navigate, .moments)
             await store.send(.settingsButtonTapped)
             await store.receive(\.delegate.navigate, .settings)
-            await store.send(.shareButtonTapped)
-            await store.receive(\.delegate.navigate, .share)
         }
 
         @Test func editingStartsFromTheSavedProfileAndUnits() async throws {

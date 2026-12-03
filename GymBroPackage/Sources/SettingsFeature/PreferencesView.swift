@@ -95,7 +95,6 @@ public struct PreferencesView: View {
                     action(L10n.exportBackup, icon: .fileZip) { store.send(.exportBackupButtonTapped) }
                     action(L10n.importBackup, icon: .downloadSimple) { store.send(.importBackupButtonTapped) }
                     action(L10n.importFromApp, icon: .arrowsLeftRight) { store.send(.importFromAppButtonTapped) }
-                    action(L10n.stravaRow, icon: .bicycle) { store.send(.stravaButtonTapped) }
                     action(L10n.resetData, icon: .trash, tint: GymColor.danger) { store.send(.deleteAllButtonTapped) }
                 }
                 section(L10n.support) {

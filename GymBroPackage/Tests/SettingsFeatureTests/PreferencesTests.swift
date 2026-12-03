@@ -103,8 +103,6 @@ struct PreferencesTests {
         await store.receive(\.delegate.navigate, .about)
         await store.send(.placesButtonTapped)
         await store.receive(\.delegate.navigate, .places)
-        await store.send(.stravaButtonTapped)
-        await store.receive(\.delegate.navigate, .strava)
     }
 
     private func fetchSettings() throws -> AppSettings? {

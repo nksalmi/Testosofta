@@ -18,7 +18,6 @@ public struct AIPlan {
         case copyButtonTapped
         case importButtonTapped
         case pasteButtonTapped
-        case shareFileButtonTapped
         case showFormatButtonTapped
     }
 
@@ -28,8 +27,7 @@ public struct AIPlan {
         BindingReducer()
         Reduce { _, action in
             switch action {
-            case .binding, .chooseFileButtonTapped, .copyButtonTapped, .importButtonTapped, .pasteButtonTapped,
-                .shareFileButtonTapped, .showFormatButtonTapped:
+            case .binding, .chooseFileButtonTapped, .copyButtonTapped, .importButtonTapped, .pasteButtonTapped, .showFormatButtonTapped:
                 return .none
             }
         }

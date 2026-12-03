@@ -30,7 +30,6 @@ public struct Sticker: Sendable {
         case cameraButtonTapped
         case galleryButtonTapped
         case saveButtonTapped
-        case shareButtonTapped
         case stickerDragged(translation: CGSize)
         case stickerPinched(magnification: Double)
         case stickerRotated(degrees: Double)
@@ -46,7 +45,7 @@ public struct Sticker: Sendable {
         BindingReducer()
         Reduce { state, action in
             switch action {
-            case .binding, .cameraButtonTapped, .galleryButtonTapped, .saveButtonTapped, .shareButtonTapped:
+            case .binding, .cameraButtonTapped, .galleryButtonTapped, .saveButtonTapped:
                 return .none
             case let .stickerDragged(translation):
                 state.offset.width += translation.width

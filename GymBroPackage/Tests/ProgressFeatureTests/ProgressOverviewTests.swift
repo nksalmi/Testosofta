@@ -20,8 +20,6 @@ extension ProgressFeatureSuite {
             await store.receive(\.delegate.navigate, .exerciseDetail(id: bench))
             await store.send(.measuresButtonTapped)
             await store.receive(\.delegate.navigate, .measures)
-            await store.send(.shareButtonTapped)
-            await store.receive(\.delegate.navigate, .share)
             await store.send(.timelineButtonTapped)
             await store.receive(\.delegate.navigate, .timeline)
         }

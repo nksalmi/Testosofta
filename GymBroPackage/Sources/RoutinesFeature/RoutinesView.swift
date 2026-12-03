@@ -73,12 +73,6 @@ public struct RoutinesView: View {
                     GymIcon(.downloadSimple, size: 18)
                 }
                 .accessibilityLabel(L10n.importRoutines)
-                Button {
-                    store.send(.shareButtonTapped)
-                } label: {
-                    GymIcon(.shareNetwork, size: 18)
-                }
-                .accessibilityLabel(L10n.shareWeek)
             }
         }
         .sheet(item: $store.scope(state: \.templates, action: \.templates)) { templatesStore in

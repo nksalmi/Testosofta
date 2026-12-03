@@ -84,7 +84,6 @@ public struct ProfileView: View {
         }
         .overlay(alignment: .topTrailing) {
             HStack(spacing: 10) {
-                RoundButton(.shareNetwork, label: L10n.share, size: 44) { store.send(.shareButtonTapped) }
                 RoundButton(.gear, label: L10n.settings.titleCased, size: 44) { store.send(.settingsButtonTapped) }
             }
             .padding(.top, 60)

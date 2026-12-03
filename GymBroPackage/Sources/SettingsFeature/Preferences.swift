@@ -31,7 +31,6 @@ public struct Preferences: Sendable {
         case restIncrementButtonTapped
         case settingsLoaded(AppSettings)
         case starButtonTapped
-        case stravaButtonTapped
         case task
 
         @CasePathable
@@ -71,8 +70,6 @@ public struct Preferences: Sendable {
             case let .settingsLoaded(settings):
                 state.settings = settings
                 return .none
-            case .stravaButtonTapped:
-                return .send(.delegate(.navigate(.strava)))
             case .task:
                 return .run { send in
                     await withErrorReporting {

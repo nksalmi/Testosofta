@@ -23,7 +23,6 @@ public struct Profile {
         case medalsButtonTapped
         case photosButtonTapped
         case settingsButtonTapped
-        case shareButtonTapped
         case takePhotoButtonTapped
         case task
 
@@ -52,8 +51,6 @@ public struct Profile {
                 return .send(.delegate(.navigate(.moments)))
             case .settingsButtonTapped:
                 return .send(.delegate(.navigate(.settings)))
-            case .shareButtonTapped:
-                return .send(.delegate(.navigate(.share)))
             case .task:
                 return .run { [summary = state.$summary, calendar, now] _ in
                     await withErrorReporting {

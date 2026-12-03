@@ -60,7 +60,7 @@ extension AppPath.State {
         case .timeline: self = .timeline(Timeline.State())
         case let .toolDetail(id): self = .toolDetail(ToolDetail.State(id: id))
         case .tools: self = .tools(Tools.State())
-        case .onboarding, .planImport, .session, .share, .start, .strava, .train:
+        case .onboarding, .planImport, .session, .start, .train:
             return nil
         }
     }

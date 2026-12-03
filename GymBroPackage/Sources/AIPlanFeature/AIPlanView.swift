@@ -31,8 +31,6 @@ public struct AIPlanView: View {
                 .softCard(padding: 20, radius: 24)
                 HStack(spacing: 10) {
                     Button(L10n.copyForAi) { store.send(.copyButtonTapped) }.buttonStyle(.primary)
-                    Button(L10n.shareAsFile) { store.send(.shareFileButtonTapped) }
-                        .buttonStyle(.primary(fill: GymColor.bgRaised2, foreground: GymColor.text))
                 }
                 TextField(L10n.aiPasteHint, text: $store.answer, axis: .vertical)
                     .font(.gym(14, .medium))

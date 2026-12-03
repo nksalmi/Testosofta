@@ -44,7 +44,6 @@ public struct Session: Sendable {
         case restAdjustButtonTapped(seconds: Int)
         case saveAsRoutineButtonTapped
         case setDoneButtonTapped(setID: WorkoutSet.ID)
-        case shareButtonTapped
         case skipRestButtonTapped
         case stickerButtonTapped
         case task
@@ -153,9 +152,6 @@ public struct Session: Sendable {
                         try LiveWorkout.startRest(db, workoutID: workout.id, seconds: entry.restSeconds, now: now)
                     }
                 }
-
-            case .shareButtonTapped:
-                return .send(.delegate(.navigate(.share)))
 
             case .skipRestButtonTapped:
                 guard let workout = state.session.workout else { return .none }

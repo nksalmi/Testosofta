@@ -3,7 +3,6 @@ import OnboardingFeature
 import RoutinesFeature
 import Routing
 import SessionFeature
-import ShareFeature
 import TrainFeature
 
 /// Everything presented modally over the tabs.
@@ -12,9 +11,7 @@ public enum AppDestination {
     case onboarding(Onboarding)
     case planImport(PlanImport)
     case session(Session)
-    case share(ShareCard)
     case start(StartWorkout)
-    case strava(StravaExport)
     case train(Train)
 }
 
@@ -27,9 +24,7 @@ extension AppDestination.State {
         case .onboarding: self = .onboarding(Onboarding.State())
         case .planImport: self = .planImport(PlanImport.State())
         case .session: self = .session(Session.State())
-        case .share: self = .share(ShareCard.State())
         case .start: self = .start(StartWorkout.State())
-        case .strava: self = .strava(StravaExport.State())
         case .train: self = .train(Train.State())
         default: return nil
         }

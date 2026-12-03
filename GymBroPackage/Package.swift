@@ -37,7 +37,6 @@ let package = Package(
     .library(name: "RoutinesFeature", targets: ["RoutinesFeature"]),
     .library(name: "SessionFeature", targets: ["SessionFeature"]),
     .library(name: "SettingsFeature", targets: ["SettingsFeature"]),
-    .library(name: "ShareFeature", targets: ["ShareFeature"]),
     .library(name: "StickerFeature", targets: ["StickerFeature"]),
     .library(name: "TimelineFeature", targets: ["TimelineFeature"]),
     .library(name: "ToolsFeature", targets: ["ToolsFeature"]),
@@ -77,7 +76,6 @@ let package = Package(
         "Routing",
         "SessionFeature",
         "SettingsFeature",
-        "ShareFeature",
         "StickerFeature",
         "TimelineFeature",
         "ToolsFeature",
@@ -296,16 +294,6 @@ let package = Package(
       ]
     ),
     .target(
-      name: "ShareFeature",
-      dependencies: [
-        "Database",
-        "DesignSystem",
-        "L10n",
-        .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
-        .product(name: "SQLiteData", package: "sqlite-data"),
-      ]
-    ),
-    .target(
       name: "StickerFeature",
       dependencies: [
         "Database",
@@ -432,13 +420,6 @@ let package = Package(
       ],
       exclude: [
         "__Snapshots__"
-      ]
-    ),
-    .testTarget(
-      name: "ShareFeatureTests",
-      dependencies: [
-        "ShareFeature",
-        .product(name: "DependenciesTestSupport", package: "swift-dependencies"),
       ]
     ),
     .testTarget(

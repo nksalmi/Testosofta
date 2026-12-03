@@ -29,8 +29,6 @@ public enum Route: Equatable, Sendable {
     case onboarding
     case planImport
     case session
-    case share
     case start
-    case strava
     case train
 }

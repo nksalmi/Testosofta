@@ -30,7 +30,6 @@ public struct ProgressOverview {
         case delegate(Delegate)
         case exerciseTapped(id: Exercise.ID)
         case measuresButtonTapped
-        case shareButtonTapped
         case task
         case timelineButtonTapped
 
@@ -57,8 +56,6 @@ public struct ProgressOverview {
                 return .send(.delegate(.navigate(.exerciseDetail(id: id))))
             case .measuresButtonTapped:
                 return .send(.delegate(.navigate(.measures)))
-            case .shareButtonTapped:
-                return .send(.delegate(.navigate(.share)))
             case .task:
                 return .run { [summary = state.$summary, calendar, now] _ in
                     await withErrorReporting {

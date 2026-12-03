@@ -27,7 +27,6 @@ public struct Compare: Sendable {
     public enum Action: BindableAction {
         case binding(BindingAction<State>)
         case delegate(Delegate)
-        case shareButtonTapped
         case task
 
         @CasePathable
@@ -46,8 +45,6 @@ public struct Compare: Sendable {
             switch action {
             case .binding, .delegate:
                 return .none
-            case .shareButtonTapped:
-                return .send(.delegate(.navigate(.share)))
             case .task:
                 return .run { [comparison = state.$comparison, calendar] _ in
                     await withErrorReporting {

@@ -427,8 +427,6 @@ struct SessionSummaryView: View {
                     }
                 }
                 VStack(spacing: 10) {
-                    Button(L10n.share.titleCased) { store.send(.shareButtonTapped) }
-                        .buttonStyle(.primary)
                     Button(L10n.stickerOpen) { store.send(.stickerButtonTapped) }
                         .buttonStyle(.primary(fill: GymColor.bgRaised2, foreground: GymColor.text))
                     Button(L10n.saveAsRoutine.titleCased) { store.send(.saveAsRoutineButtonTapped) }

@@ -53,9 +53,6 @@ public struct ProgressOverviewView: View {
         HStack {
             ScreenTitle(L10n.progressTitle, size: 30)
             Spacer()
-            RoundButton(.shareNetwork, label: L10n.share, size: 48) {
-                store.send(.shareButtonTapped)
-            }
         }
         .padding(.top, 8)
     }

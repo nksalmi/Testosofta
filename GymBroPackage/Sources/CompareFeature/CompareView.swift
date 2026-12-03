@@ -25,17 +25,6 @@ public struct CompareView: View {
             }
         }
         .gymScreen(L10n.compare)
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button {
-                    store.send(.shareButtonTapped)
-                } label: {
-                    GymIcon(.shareNetwork, size: 18)
-                }
-                .accessibilityLabel(L10n.share)
-                .disabled(store.comparison.pair == nil)
-            }
-        }
         .task { await store.send(.task).finish() }
     }
 

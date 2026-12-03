@@ -35,8 +35,6 @@ public struct StickerView: View {
             HStack(spacing: 10) {
                 Button(L10n.save.titleCased) { store.send(.saveButtonTapped) }
                     .buttonStyle(.primary(fill: GymColor.bgRaised2, foreground: GymColor.text))
-                Button(L10n.share.titleCased) { store.send(.shareButtonTapped) }
-                    .buttonStyle(.primary)
             }
         }
         .padding(20)

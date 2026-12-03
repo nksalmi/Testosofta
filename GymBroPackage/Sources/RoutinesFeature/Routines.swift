@@ -27,7 +27,6 @@ public struct Routines: Sendable {
         case importButtonTapped
         case newRoutineButtonTapped
         case routineTapped(id: Routine.ID)
-        case shareButtonTapped
         case startButtonTapped(id: Routine.ID)
         case task
         case templates(PresentationAction<Templates.Action>)
@@ -67,7 +66,7 @@ public struct Routines: Sendable {
                 guard let routine = state.listing.routine(id: id) else { return .none }
                 state.alert = .deleteRoutine(id: id, title: routine.title)
                 return .none
-            case .alert, .delegate, .shareButtonTapped, .templates, .weekdayTapped:
+            case .alert, .delegate, .templates, .weekdayTapped:
                 return .none
             case let .duplicateButtonTapped(id):
                 guard let routine = state.listing.routine(id: id) else { return .none }

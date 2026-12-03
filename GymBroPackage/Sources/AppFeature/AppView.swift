@@ -18,7 +18,6 @@ import ProgressFeature
 import RoutinesFeature
 import SessionFeature
 import SettingsFeature
-import ShareFeature
 import StickerFeature
 import SwiftUI
 import TimelineFeature
@@ -130,12 +129,6 @@ private struct Modals: ViewModifier {
             }
             .sheet(item: $store.scope(state: \.destination?.planImport, action: \.destination.planImport)) {
                 PlanImportView(store: $0)
-            }
-            .sheet(item: $store.scope(state: \.destination?.share, action: \.destination.share)) {
-                ShareCardView(store: $0)
-            }
-            .sheet(item: $store.scope(state: \.destination?.strava, action: \.destination.strava)) {
-                StravaExportView(store: $0)
             }
             .modifier(Covers(store: store))
     }
