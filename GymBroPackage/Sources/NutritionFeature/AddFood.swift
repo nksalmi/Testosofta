@@ -74,7 +74,7 @@ public struct AddFood {
                     foodID: id,
                     servings: state.servings
                 )
-                return .run { [dismiss] _ in
+                return .run { [database, dismiss] _ in
                     await withErrorReporting {
                         try await database.write { db in
                             try MealEntry.insert { entry }.execute(db)
@@ -102,7 +102,7 @@ public struct AddFood {
                     foodID: food.id,
                     servings: state.servings
                 )
-                return .run { [dismiss] _ in
+                return .run { [database, dismiss] _ in
                     await withErrorReporting {
                         try await database.write { db in
                             try Food.insert { food }.execute(db)

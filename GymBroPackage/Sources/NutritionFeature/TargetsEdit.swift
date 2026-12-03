@@ -40,7 +40,7 @@ public struct TargetsEdit {
                 targets.proteinG = max(0, targets.proteinG)
                 targets.carbsG = max(0, targets.carbsG)
                 targets.fatG = max(0, targets.fatG)
-                return .run { [targets, dismiss] _ in
+                return .run { [targets, database, dismiss] _ in
                     await withErrorReporting {
                         try await database.write { db in
                             try NutritionTarget.upsert { NutritionTarget.Draft(targets) }.execute(db)
@@ -49,7 +49,7 @@ public struct TargetsEdit {
                     await dismiss()
                 }
             case .task:
-                return .run { send in
+                return .run { [database] send in
                     let targets = await withErrorReporting {
                         try await database.read { db in try NutritionTarget.current(db) }
                     }

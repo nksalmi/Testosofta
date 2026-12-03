@@ -45,7 +45,7 @@ public struct SupplementEdit {
                 return .none
             case .deleteButtonTapped:
                 guard let id = state.existingID else { return .none }
-                return .run { [dismiss] _ in
+                return .run { [database, dismiss] _ in
                     await withErrorReporting {
                         try await database.write { db in
                             try Supplement.find(id).delete().execute(db)
@@ -71,7 +71,7 @@ public struct SupplementEdit {
                     supplement.servingsLeft = supplement.containerServings
                 }
                 supplement.servingsLeft = min(max(0, supplement.servingsLeft), supplement.containerServings)
-                return .run { [supplement, dismiss] _ in
+                return .run { [supplement, database, dismiss] _ in
                     await withErrorReporting {
                         try await database.write { db in
                             try Supplement.upsert { Supplement.Draft(supplement) }.execute(db)
@@ -81,11 +81,11 @@ public struct SupplementEdit {
                 }
             case .task:
                 guard let id = state.existingID else { return .none }
-                return .run { send in
-                    let result = await withErrorReporting {
+                return .run { [database] send in
+                    let supplement = await withErrorReporting {
                         try await database.read { db in try Supplement.find(id).fetchOne(db) }
                     }
-                    if let result, let supplement = result {
+                    if let supplement {
                         await send(.loaded(supplement))
                     }
                 }

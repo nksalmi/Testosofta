@@ -100,8 +100,8 @@ extension Supplement {
         guard let supplement, supplement.containerServings > 0 else { return }
         let left =
             taken
-            ? max(0, supplement.servingsLeft - 1)
-            : min(supplement.containerServings, supplement.servingsLeft + 1)
+            ? Swift.max(0, supplement.servingsLeft - 1)
+            : Swift.min(supplement.containerServings, supplement.servingsLeft + 1)
         try Supplement.find(id).update { $0.servingsLeft = left }.execute(db)
     }
 }

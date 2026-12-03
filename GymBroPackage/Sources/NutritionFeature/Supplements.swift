@@ -54,7 +54,7 @@ public struct Supplements {
                 let today = calendar.startOfDay(for: now)
                 let taken = !row.isTaken
                 let logID = uuid()
-                return .run { _ in
+                return .run { [database] _ in
                     await withErrorReporting {
                         try await database.write { db in
                             try Supplement.setTaken(db, id: id, taken: taken, day: today, logID: logID)

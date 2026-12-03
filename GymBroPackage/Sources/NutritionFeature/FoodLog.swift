@@ -48,7 +48,7 @@ public struct FoodLog {
                 state.addFood = AddFood.State(meal: meal, day: state.date ?? calendar.startOfDay(for: now))
                 return .none
             case let .deleteEntryTapped(id):
-                return .run { _ in
+                return .run { [database] _ in
                     await withErrorReporting {
                         try await database.write { db in
                             try MealEntry.find(id).delete().execute(db)

@@ -15,6 +15,25 @@ public struct Food: Hashable, Identifiable, Sendable {
     public var proteinG = 0.0
     public var carbsG = 0.0
     public var fatG = 0.0
+
+    /// Public so other modules can build one; the synthesized memberwise init is internal.
+    public init(
+        id: UUID,
+        name: String = "",
+        servingLabel: String = "1 serving",
+        kcal: Double = 0,
+        proteinG: Double = 0,
+        carbsG: Double = 0,
+        fatG: Double = 0
+    ) {
+        self.id = id
+        self.name = name
+        self.servingLabel = servingLabel
+        self.kcal = kcal
+        self.proteinG = proteinG
+        self.carbsG = carbsG
+        self.fatG = fatG
+    }
 }
 
 /// One food eaten at one meal.
@@ -26,6 +45,15 @@ public struct MealEntry: Hashable, Identifiable, Sendable {
     public var meal: MealKind = .snack
     public var foodID: Food.ID
     public var servings = 1.0
+
+    /// Public so other modules can build one; the synthesized memberwise init is internal.
+    public init(id: UUID, date: Date = Date(), meal: MealKind = .snack, foodID: Food.ID, servings: Double = 1) {
+        self.id = id
+        self.date = date
+        self.meal = meal
+        self.foodID = foodID
+        self.servings = servings
+    }
 }
 
 /// A supplement the user takes. Macros are per dose, for things like protein powder that count
@@ -44,6 +72,13 @@ public struct Supplement: Hashable, Identifiable, Sendable {
     public var proteinG = 0.0
     public var carbsG = 0.0
     public var fatG = 0.0
+}
+
+extension Supplement {
+    /// An empty supplement. Public so other modules can build one; the memberwise init is internal.
+    public init(id: UUID) {
+        self.id = id
+    }
 }
 
 /// A supplement taken on a day. The row exists while it's ticked off.
@@ -70,6 +105,11 @@ public struct NutritionTarget: Hashable, Identifiable, Sendable {
 }
 
 extension NutritionTarget {
+    /// Default targets. Public so other modules can build them; the memberwise init is internal.
+    public init(id: UUID) {
+        self.id = id
+    }
+
     /// The saved targets, or the defaults when none were saved yet.
     public static func current(_ db: Database) throws -> NutritionTarget {
         try find(singletonID).fetchOne(db) ?? NutritionTarget(id: singletonID)
